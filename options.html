@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="color-scheme" content="dark">
+		<meta charset="UTF-8">
+		<style>
+			body {
+				font-family: sans-serif;
+				font-size: 1rem;
+				color: #e8e8e8;
+				background: #242424;
+				--accent: #a7ff8e;
+				accent-color: var(--accent);
+				& > h2 {
+					margin-inline: auto;
+					max-width: max-content;
+				}
+			}
+			#icon {
+				display: inline-block;
+				vertical-align: middle;
+				margin-right: 0.6em;
+				aspect-ratio: 1 / 1;
+				width: round(2em, 16px);
+				height: auto;
+				background-image: url(resources/icon128.png);
+				background-size: contain;
+				background-repeat: no-repeat;
+			}
+			sub {
+				font-weight: 400;
+				font-size: 0.7em;
+			}
+			main {
+				margin-inline: auto;
+				max-width: max-content;
+				background: #2e2e2e;
+				border-radius: 0.5em;
+				padding: 0.5em 1.5em;
+				margin-bottom: 2em;
+				& > section:not(:first-child) {
+					border-top: 2px solid #474747;
+					margin-block: 1em;
+				}
+			}
+			summary {
+				cursor: pointer;
+				font-weight: 600;
+				details:has(.conflict) > & {
+					color: #ff4a4a;
+				}
+			}
+			table {
+				border-collapse: collapse;
+				border: none;
+				margin: 0.6em;
+				tr:not(:last-child) {
+					border-bottom: 1px solid rgb(255 255 255 / 0.04);
+				}
+				tr:hover {
+					background: rgb(255 255 255 / 0.05);
+				}
+				td {
+					padding: 0.3em 0.4em;
+					& > label {
+						display: block;
+					}
+					input, output {
+						vertical-align: middle;
+					}
+				}
+			}
+			button {
+				margin: 0.3em;
+				padding: 0.5em 1em;
+				appearance: none;
+				font-size: 1em;
+				background: color-mix(in srgb, var(--accent), black 50%);
+				color: white;
+				border: none;
+				border-radius: 0.3em;
+				cursor: pointer;
+				&.key {
+					vertical-align: middle;
+					margin: 0 0.15em;
+					padding: 0.4em;
+					min-width: 2em;
+					text-box: trim-both cap alphabetic;
+					background: #505050;
+					font-family: monospace;
+					font-weight: 600;
+					color: #cdcdcd;
+					&.conflict {
+						color: #ff4a4a;
+					}
+					&:is(.add, .reset):not(:hover) {
+						background: transparent;
+					}
+					&.reset {
+						float: inline-end;
+						color: var(--accent);
+					}
+				}
+				&:active {
+					background: color-mix(in srgb, var(--accent), black 70%);
+				}
+			}
+			input, select {
+				font-size: 1em;
+			}
+			a {
+				text-decoration: none;
+				color: var(--accent);
+				&:visited {
+					color: color-mix(in srgb, var(--accent), purple 30%);
+				}
+			}
+			#save_status {
+				margin-inline-start: 1em;
+			}
+			dialog {
+				background: #111;
+				border-radius: 0.5em;
+				border: none;
+				&::backdrop {
+					background: rgb(0 0 0 / 0.2);
+					backdrop-filter: blur(3px);
+				}
+				&.addnew :is(#key_delete, #key_curkey_line) {
+					display: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<h2><span id="icon"></span><span id="title"></span><sub id="version"></sub></h2>
+		<main>
+			<section>
+				<h3 class="loc">preferences</h3>
+				<table id="options_table">
+				</table>
+				<button id="reset" class="loc">restore_defaults</button> <span id="save_status"></span>
+			</section>
+			<section>
+				<h3 class="loc">keyboard_shortcuts</h3>
+				<div id="shortcuts_container">
+				</div>
+			</section>
+			<section>
+			<h3 class="loc">about</h3>
+				<a id="link_chromestore" href="" target="_blank">Chrome Web Store 🔗</a><br>
+				<span class="loc">source_code_and_issues</span> <a id="link_homepage" href="" target="_blank">Github 🔗</a><br>
+				<span class="loc">third_party_dependencies</span>
+				<ul>
+					<li><a href="https://fonts.google.com/icons" target="_blank">Material Icons</a> (Google LLC, <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank">Apache 2.0 license</a>)</li>
+				</ul>
+			</section>
+		</main>
+		<dialog id="key_dialog">
+			<span class="loc">current_action</span>: <i id="key_curaction"></i><br>
+			<span id="key_curkey_line"><span class="loc">current_key</span>: <kbd id="key_curkey"></kbd></span>
+			<center><h4 class="loc">press_key_prompt</h4></center>
+			<button commandfor="key_dialog" command="close" class="loc">cancel</button>
+			<button id="key_delete" class="loc">delete</button>
+		</dialog>
+		<script src="options.js"></script>
+	</body>
+</html>

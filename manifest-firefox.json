@@ -1,0 +1,50 @@
+{
+	"manifest_version": 3,
+	"name": "Better Image Viewer",
+	"description": "__MSG_extension_description__",
+	"version": "1.0.0",
+	"author": "Teodor Draganov",
+	"default_locale": "en",
+	"icons": {
+		"16": "resources/icon16.png",
+		"32": "resources/icon32.png",
+		"48": "resources/icon48.png",
+		"128": "resources/icon128.png"
+	},
+	"permissions": [
+		"storage",
+		"contextMenus"
+	],
+	"host_permissions": [
+		"<all_urls>"
+	],
+	"content_scripts": [{
+		"matches": ["<all_urls>"],
+		"js": ["viewer.js"],
+		"all_frames": false,
+		"run_at": "document_start",
+		"world": "ISOLATED",
+		"match_origin_as_fallback": true
+	}],
+	"background": {
+		"scripts": ["background.js"]
+	},
+	"web_accessible_resources": [{
+		"resources": ["/resources/*"],
+		"matches": ["<all_urls>"]
+	}],
+	"options_ui": {
+		"page": "options.html",
+		"open_in_tab": true
+	},
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "betterimageviewer@teodor.draganov",
+			"strict_min_version": "129.0",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
+		}
+	}
+}
+

@@ -1,0 +1,212 @@
+{
+	"extension_description": {
+		"message": "A better UI for viewing images, videos and SVG files."
+	},
+	"open_in_popup": {
+		"message": "View media in a popup"
+	},
+	"preferences": {
+		"message": "Preferences"
+	},
+	"keyboard_shortcuts": {
+		"message": "Keyboard shortcuts"
+	},
+	"about": {
+		"message": "About"
+	},
+	"source_code_and_issues": {
+		"message": "Source code and issue tracker:"
+	},
+	"third_party_dependencies": {
+		"message": "Third party dependencies used:"
+	},
+	"restore_defaults": {
+		"message": "Restore defaults"
+	},
+	"reset_option": {
+		"message": "Reset"
+	},
+	"status_saved": {
+		"message": "Saved."
+	},
+	"status_fail_see_console": {
+		"message": "Failed. see console."
+	},
+	"current_action": {
+		"message": "Action"
+	},
+	"current_key": {
+		"message": "Current key"
+	},
+	"press_key_prompt": {
+		"message": "Press any key."
+	},
+	"cancel": {
+		"message": "Cancel"
+	},
+	"delete": {
+		"message": "Delete"
+	},
+	"o_scrollSpeed": {
+		"message": "Scroll zoom speed"
+	},
+	"o_scrollReverse": {
+		"message": "Reverse scroll direction"
+	},
+	"o_pixelatedScale": {
+		"message": "Zoom level at which the image turns pixelated"
+	},
+	"o_middleClickAction": {
+		"message": "Middle click action"
+	},
+	"o_margin": {
+		"message": "Margin around image when zoomed in"
+	},
+	"o_minimapEnabled": {
+		"message": "Minimap"
+	},
+	"o_minimapSize": {
+		"message": "Minimap size"
+	},
+	"o_minimapPosition": {
+		"message": "Minimap position"
+	},
+	"o_toolbarPosition": {
+		"message": "Toolbar position"
+	},
+	"o_toolbarOrientation": {
+		"message": "Toolbar orientation"
+	},
+	"o_accentColor": {
+		"message": "Accent color"
+	},
+	"val_pan": {
+		"message": "Pan"
+	},
+	"val_zoom": {
+		"message": "Zoom"
+	},
+	"val_disabled": {
+		"message": "Disabled"
+	},
+	"val_top": {
+		"message": "Top"
+	},
+	"val_bottom": {
+		"message": "Bottom"
+	},
+	"val_horizontal": {
+		"message": "Horizontal"
+	},
+	"val_vertical": {
+		"message": "Vertical"
+	},
+	"kbsect_viewerKeybinds": {
+		"message": "General"
+	},
+	"kbsect_mediaKeybinds": {
+		"message": "Media player (overrides general)"
+	},
+	"a_moveUp": {
+		"message": "Move up"
+	},
+	"a_moveDown": {
+		"message": "Move down"
+	},
+	"a_moveLeft": {
+		"message": "Move left"
+	},
+	"a_moveRight": {
+		"message": "Move right"
+	},
+	"a_zoomCycle": {
+		"message": "Cycle zoom modes (100% and Fit)"
+	},
+	"a_zoomIn": {
+		"message": "Zoom in"
+	},
+	"a_zoomOut": {
+		"message": "Zoom out"
+	},
+	"a_zoom1Real": {
+		"message": "Zoom to natural size (adjusted for scaling)"
+	},
+	"a__zoom1234": {
+		"message": "Zoom 100%-400% with numbers 1-4"
+	},
+	"a_zoomFit": {
+		"message": "Fit to screen"
+	},
+	"a_mirrorX": {
+		"message": "Mirror horizontally"
+	},
+	"a_mirrorY": {
+		"message": "Mirror vertically"
+	},
+	"a_rotateLeft": {
+		"message": "Rotate CCW"
+	},
+	"a_rotateRight": {
+		"message": "Rotate CW"
+	},
+	"a_resetTransform": {
+		"message": "Reset orientation"
+	},
+	"a_fullscreen": {
+		"message": "Full screen"
+	},
+	"a_togglePlayPause": {
+		"message": "Play/Pause"
+	},
+	"a_volumeUp": {
+		"message": "Volume up"
+	},
+	"a_volumeDown": {
+		"message": "Volume down"
+	},
+	"a_seekBack": {
+		"message": "Seek back"
+	},
+	"a_seekForward": {
+		"message": "Seek forward"
+	},
+	"a_frameBack": {
+		"message": "Seek back 1 frame"
+	},
+	"a_frameForward": {
+		"message": "Seek forward 1 frame"
+	},
+	"a_speedSlower": {
+		"message": "Decrease playback speed"
+	},
+	"a_speedFaster": {
+		"message": "Increase playback speed"
+	},
+	"a_loop": {
+		"message": "Loop"
+	},
+	"a_mute": {
+		"message": "Mute"
+	},
+	"playback_speed": {
+		"message": "Playback speed"
+	},
+	"dont_preserve_pitch": {
+		"message": "Don't preserve pitch"
+	},
+	"picture_in_picture": {
+		"message": "Picture in picture"
+	},
+	"view_raw_svg": {
+		"message": "View raw SVG"
+	},
+	"download": {
+		"message": "Download"
+	},
+	"media_unseekable": {
+		"message": "This media can't be seeked."
+	},
+	"reloading_media_due_to_error": {
+		"message": "Reloading media due to an error."
+	}
+}

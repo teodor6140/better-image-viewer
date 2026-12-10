@@ -4,6 +4,7 @@
 	"description": "__MSG_extension_description__",
 	"version": "1.0.0",
 	"author": "Teodor Draganov",
+	"homepage_url": "https://github.com/teodor6140/better-image-viewer",
 	"default_locale": "en",
 	"icons": {
 		"16": "resources/icon16.png",

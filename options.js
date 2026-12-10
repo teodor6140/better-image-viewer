@@ -10,8 +10,7 @@ document.querySelectorAll(".loc").forEach(el => el.textContent = L(el.textConten
 document.getElementById("version").textContent = "v" + manifest.version;
 document.getElementById("title").textContent = manifest.name;
 
-//document.getElementById("link_homepage").href = manifest.homepage_url;
-document.getElementById("link_homepage").href = "https://github.com/teodor6140/betterimageviewer";
+document.getElementById("link_homepage").href = manifest.homepage_url;
 document.getElementById("link_chromestore").href = "https://chromewebstore.google.com/detail/" + chrome.runtime.id;
 
 const defaults = {

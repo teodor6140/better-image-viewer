@@ -9,4 +9,4 @@ BIV is a browser extension that improves the UI for viewing media files in a new
 * Editable keyboard shortcuts
 
 ## Building
-`./build.sh $BROWSER`, `firefox` or `chrome`, copies the relevant files into the directory `$BROWSER`. Testing on Chromium doesn't require the build step and can be done by loading the repo as an unpacked extension.
+`./build.sh $BROWSER`, can be `firefox` or `chrome`, copies the relevant files into the directory `$BROWSER` and then zips it into `$BROWSER.zip`. Testing on Chromium doesn't require the build step and can be done by loading the repo as an unpacked extension.

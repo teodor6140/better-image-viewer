@@ -2,3 +2,5 @@
 /firefox/
 /snippets/
 *.pem
+*.crx
+*.zip

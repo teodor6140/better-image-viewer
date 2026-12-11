@@ -14,7 +14,7 @@ let options = { // defaults
 	scrollReverse: false,
 	pixelatedScale: 4,
 	middleClickAction: "pan",
-	margin: 30,
+	margin: 50,
 	minimapEnabled: true,
 	minimapSize: 1,
 	minimapPosition: "bottom",

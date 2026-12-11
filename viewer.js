@@ -861,7 +861,9 @@ function imageViewer(image) {
 		"|",
 		new Button("openlink", L("view_raw_svg"), () => {
 			const l = window.location;
-			window.open(l.origin + l.pathname + l.search + "#disable_viewer", "_blank");
+			// "blob:" urls are reperesented differently in window.location
+			const noHash = l.protocol == "blob:" ? l.protocol + l.pathname : l.origin + l.pathname + l.search;
+			window.open(noHash + "#disable_viewer", "_blank");
 		}, function() {
 			this.button.classList.toggle("hidden", !isSVG);
 		}),
@@ -869,7 +871,7 @@ function imageViewer(image) {
 			const a = createElement("a");
 			const l = window.location;
 			// intentionally omit the #fragment because it prevents DL on firefox
-			a.href = l.origin + l.pathname + l.search;
+			a.href = l.protocol == "blob:" ? l.protocol + l.pathname : l.origin + l.pathname + l.search;
 			a.download = "";
 			a.click();
 		}, function() {

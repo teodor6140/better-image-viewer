@@ -836,7 +836,7 @@ function imageViewer(image) {
 		uiHideTimeout = setTimeout(hideUi, isVideo ? 1300 : 700);
 	}
 	window.addEventListener("pointermove", showUi);
-	document.addEventListener("pointerleave", hideUi);
+	document.addEventListener("mouseleave", hideUi);
 
 	// required for makeIcon
 	fetch(getURL("/resources/icons.svg")).then(r => r.text().then(svg => document.head.insertAdjacentHTML("beforeend", svg)));

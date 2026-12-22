@@ -18,14 +18,16 @@ html > parsererror, body > parsererror {
 	/* hide svg parsing errors: https://upload.wikimedia.org/wikipedia/commons/f/ff/Bandeira_do_EMCFA_atual.svg */
 	display: none !important;
 }
-#container {
+body {
 	background: transparent !important;
 	overflow: clip;
-	contain: strict;
 	position: fixed;
 	inset: 0px;
 	margin: 0 !important;
 	height: 100% !important;
+}
+#container { /* applied after the viewer starts */
+	contain: strict;
 	touch-action: none;
 	user-select: none;
 	:root:fullscreen:not(.ui-shown) & {

@@ -567,7 +567,15 @@ function imageViewer(image) {
 		else
 			clampAndRefresh(true);
 		minimap.resize();
+		setTitle();
 	}
+	function setTitle() {
+		const svgTitle = isSVG && image.shadowRoot?.firstElementChild?.querySelector(":scope > title")?.textContent;
+		document.title = `${svgTitle || getFilename()} (${
+			svgTitle ? "SVG, " : ""
+		}${Math.round(naturalWidth)}×${Math.round(naturalHeight)})`;
+	}
+	setTitle();
 
 	const aabb = { // abstract image dimensions to allow rotation
 		WHSwapped: false, // true if rotated 90/270 deg
@@ -1289,7 +1297,7 @@ function imageViewer(image) {
 /** @param {HTMLVideoElement} audio */
 function audioViewer(audio) {
 	// TODO: ensure that urls like http://bla/vid.mp4#t=15,20 work (they seem to)
-
+	document.title = getFilename();
 	document.body.classList.add("audio");
 
 	const tooltip = new Tooltip(document.documentElement);
@@ -1346,6 +1354,16 @@ function addErrorMessage(text, canRepeat = false) {
 	const div = createElement("div");
 	div.innerHTML = text;
 	errors.append(div);
+}
+
+function getFilename() {
+	let filename = window.location.pathname;
+	try {
+		const rawFN = filename.match(/(?!\/)([^\/]+)(?:\/*)$/)?.[1];
+		if(rawFN)
+			filename = decodeURIComponent(rawFN);
+	} catch {}
+	return filename;
 }
 
 function setBasicStyle() {
@@ -1433,13 +1451,6 @@ function transformSVGPage() {
 	if(!svg || svg.localName !== "svg") // localName returns "svg" incase <svg:svg> syntax is used
 		throw new Error("viewer: no <svg> found");
 
-	/*console.log("----", svg.querySelector(":scope > title")?.textContent || null);
-	let filename = null;
-	try {
-		const rawFN = window.location.pathname.match(/(?!\/)[^\/]+$/i)?.[0];
-		if(rawFN)
-			filename = decodeURIComponent();
-	} catch {}*/
 	// prevent flicker
 	svg.style.display = "none";
 

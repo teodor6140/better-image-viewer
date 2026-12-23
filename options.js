@@ -83,10 +83,10 @@ function saveOption(name, value) {
 	console.log(`saving change to ${name}:`, value);
 	saveStatus.textContent = "";
 	chrome.storage.sync.set({[name]: value})
-		.then(() => saveStatus.innerHTML = `<span style="color: silver;">${L("status_saved")}</span>`)
+		.then(() => saveStatus.textContent = L("status_saved"))
 		.catch(e => {
 			console.error(e);
-			saveStatus.innerHTML = `<b style="color: red;">${L("status_fail_see_console")}</b>`
+			saveStatus.textContent = L("status_fail_see_console");
 		});
 }
 function commitInput(name) {
@@ -112,7 +112,7 @@ function updateInput(name, skipValue = false) {
 	if(name == "accentColor")
 		document.body.style.setProperty("--accent", input.inputElement.value);
 	else if(input.type == "range")
-		input.textElement.innerHTML = input.format(input.inputElement.valueAsNumber);
+		input.textElement.textContent = input.format(input.inputElement.valueAsNumber);
 
 	input.inputElement.disabled = input.cond && !input.cond();
 	input.resetBtn.style.visibility = options[name] === defaults[name] ? "hidden" : "visible";
@@ -185,7 +185,7 @@ document.getElementById("reset").onclick = () => {
 	saveStatus.textContent = "";
 	chrome.storage.sync.set(defaults).then(loadSettings).catch(e => {
 		console.error(e);
-		saveStatus.innerHTML = `<b style="color: red;">${L("status_fail_see_console")}</b>`
+		saveStatus.textContent = L("status_fail_see_console");
 	});
 };
 

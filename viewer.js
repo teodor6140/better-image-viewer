@@ -1352,7 +1352,7 @@ function addErrorMessage(text, canRepeat = false) {
 			if(e.textContent == text)
 				return;
 	const div = createElement("div");
-	div.innerHTML = text;
+	div.textContent = text;
 	errors.append(div);
 }
 

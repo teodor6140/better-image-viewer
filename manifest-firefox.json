@@ -41,7 +41,7 @@
 	"browser_specific_settings": {
 		"gecko": {
 			"id": "betterimageviewer@teodor.draganov",
-			"strict_min_version": "129.0",
+			"strict_min_version": "140.0",
 			"data_collection_permissions": {
 				"required": ["none"]
 			}
